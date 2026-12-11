@@ -1,0 +1,19 @@
+# База данных для кухонного ассистента.
+# Запуск:     docker compose up -d
+# Остановка:  docker compose down        (данные сохраняются в томе pgdata)
+services:
+  db:
+    image: postgres:14
+    container_name: kitchen-db
+    environment:
+      POSTGRES_USER: kitchen
+      POSTGRES_PASSWORD: kitchen
+      POSTGRES_DB: kitchen
+    ports:
+      - "5433:5432"     # снаружи 5433, чтобы не мешать другому PostgreSQL на 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

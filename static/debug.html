@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка нечёткого вывода</title>
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Проверка нечёткого вывода</div>
+    <nav class="topnav"><a href="/">← к приложению</a></nav>
+  </header>
+  <main class="page" style="max-width: 1100px">
+    <p class="hint">Двигайте входы и смотрите, как меняются степени вариантов и сработавшие правила. Галочка «нет» означает, что входа нет, и правила с ним пропускаются.</p>
+    <div class="grid2">
+      <section class="card" id="sys-input">
+        <h2>Система 1. Способ ввода</h2>
+        <div class="controls"></div>
+        <div class="result"></div>
+      </section>
+      <section class="card" id="sys-output">
+        <h2>Система 2. Способ вывода</h2>
+        <div class="controls"></div>
+        <div class="result"></div>
+      </section>
+      <section class="card" id="sys-illustration">
+        <h2>Система 3. Вид картинки</h2>
+        <div class="controls"></div>
+        <div class="result"></div>
+      </section>
+    </div>
+  </main>
+  <script src="debug.js?v=2"></script>
+</body>
+</html>

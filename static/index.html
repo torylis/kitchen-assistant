@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кухонный ассистент</title>
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<div class="layout">
+
+  <!-- Список чатов (скрывается кнопкой в шапке) -->
+  <aside id="sidebar" class="sidebar" hidden>
+    <div class="sidebar-head">
+      <button id="new-chat-btn" class="btn new-chat" type="button">+ Новый чат</button>
+      <button id="sidebar-close" class="icon-btn" type="button" aria-label="Скрыть чаты" title="Скрыть чаты">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <nav id="chat-list" class="chat-list" aria-label="Ваши чаты"></nav>
+  </aside>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button id="sidebar-btn" class="icon-btn" type="button" aria-label="Показать или скрыть чаты" title="Чаты" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="brand">Кухонный ассистент</div>
+    </div>
+    <div class="top-actions">
+      <span id="clock" class="clock" title="Время, которое видит нечёткий вывод"></span>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Настройки профиля" title="Настройки профиля">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Анкета при первом запуске -->
+  <section id="survey-screen" class="survey-screen" hidden>
+    <h1>Давайте познакомимся</h1>
+    <p class="muted">Ответы помогут предложить удобный способ общения. Дальше ассистент подстроится под ваши привычки сам.</p>
+    <form id="survey-form" class="card profile-form"></form>
+  </section>
+
+  <!-- Чат -->
+  <main id="chat" class="chat" hidden>
+    <div id="feed" class="feed" aria-live="polite"></div>
+  </main>
+
+  <!-- Нижняя панель: слева маленькие иконки, справа рекомендованный способ -->
+  <footer id="composer" class="composer" hidden>
+    <div class="composer-hint">
+      <span id="hint-text"></span>
+      <button id="why-btn" class="link-btn" type="button" aria-expanded="false">почему?</button>
+    </div>
+    <div id="why-panel" class="why-panel" hidden></div>
+    <div id="photo-preview" class="photo-preview" hidden>
+      <img id="photo-thumb" alt="Прикреплённое фото">
+      <span>Фото прикреплено. Можно дописать пожелание и отправить.</span>
+      <button id="photo-remove" class="small-btn" type="button">Убрать</button>
+    </div>
+    <div class="composer-row">
+      <div id="side-icons" class="side-icons"></div>
+      <div id="main-area" class="main-area"></div>
+    </div>
+    <input id="photo-input" type="file" accept="image/*" hidden>
+  </footer>
+
+  <!-- Настройки профиля -->
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form id="settings-form" class="profile-form" method="dialog"></form>
+  </dialog>
+</div>
+</div>
+
+<nav class="dev-links">
+  <a href="debug.html">Проверка вывода</a>
+  <button id="reset-btn" class="link-btn" type="button">Сбросить данные</button>
+</nav>
+<script src="app.js?v=15"></script>
+</body>
+</html>
